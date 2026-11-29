@@ -22,7 +22,7 @@
 <p>Publisher: Emirhan KESER</p>
 
 <h3>1. Local game data</h3>
-<p>You can play offline as a guest. If you choose a career backup, Firebase Authentication identifies your anonymous, Google or Apple game account. Your provider may supply an email address. Cloud Firestore in Belgium (europe-west1) stores your campaign stars, gear and permanent upgrades under that account. Linking a provider lets you recover the backup on another device. Settings and balances remain on your device.</p>
+<p>Offline play saves on your device. A Firebase account can be anonymous or linked to Google or Apple. Your provider may supply an email address. The optional career backup stores campaign stars, gear and permanent upgrades in Cloud Firestore in Belgium (europe-west1). Your settings and offline earnings stay on your device.</p>
 
 <h3>2. Purchases</h3>
 <p>Apple App Store and Google Play process purchases.
@@ -30,16 +30,10 @@ We do not receive your card details, banking information
 or store account password. The game processes purchase
 information to verify transactions, deliver items and
 restore eligible permanent purchases.</p>
-<p>Purchased crystals do not expire. Your career backup excludes money, receipts and paid items. Restore eligible permanent purchases through the same store account. Previously consumed crystals and their spending history remain on the original device. Apple and Google administer their purchase records and refunds.</p>
+<p>For new iOS purchases the game sends its Firebase identity token and Apple’s signed transaction to the publisher’s Cloudflare Worker. The service checks the Apple signature, certificate status and current transaction with Apple. A pseudonymous account token links the purchase to the game account. Two separate Cloudflare D1 databases in the EU store sandbox and production transaction identifiers, products, quantities, refund status, online crystal balances, spending and entitlements. Signing in with the same game account restores the online wallet. Previously consumed crystals stay on their original device. Eligible older permanent products can be restored through the same store account. Purchased crystals do not expire.</p>
 
 <h3>3. Advertising</h3>
-<p>Some versions may include Google AdMob advertising.
-When advertising is enabled, Google may process device
-identifiers, approximate location derived from IP,
-advertising interactions and diagnostic information.
-Privacy choices are provided where applicable through
-Google User Messaging Platform. Tracking permission
-is requested where required if tracking is enabled.</p>
+<p>On iOS, Google AdMob requests ads after Google User Messaging Platform (UMP) checks your consent choices. This version requests non-personalized ads and disables publisher first-party identifiers. Google may process device signals, approximate location derived from IP, ad interactions and diagnostics to deliver ads, prevent fraud and meet legal obligations. Where available, change your choices in Settings. Remove Ads covers banners and interstitials. Rewarded ads are optional.</p>
 <p>Versions with advertising disabled do not request ads.
 Permanent ad removal covers banners and mandatory
 interstitials; optional rewarded ads may remain available.</p>
@@ -55,7 +49,7 @@ retained only as needed to handle requests and applicable
 legal obligations.</p>
 
 <h3>5. Data deletion and privacy choices</h3>
-<p>In Settings → Account and save, you can delete your game account and its career backup. A deletion marker with an account ID and timestamp blocks older sessions from rewriting the erased backup. It contains no gameplay or purchase data. You can also contact us through the <a href="../delete-account/#en">account deletion page</a>. Clearing the device or signing out is a separate action.</p>
+<p>Deleting your account removes the Firebase account, career backup, online purchase history, online crystal balance and account entitlements from the publisher’s active systems. A minimal closed-account marker in Firestore and a pseudonymous marker in each store database prevent old sessions or delayed transactions from recreating deleted records. Local progress and historical device purchases remain until you clear local data. Apple and Google administer their own purchase histories and refunds. <a href="../delete-account/#en">account deletion page</a></p>
 
 <h3>6. Website</h3>
 <p>This static website uses no advertising or analytics
@@ -77,7 +71,7 @@ info@emirhankeser.com.tr</a></p>
 <p>Yayıncı: Emirhan KESER</p>
 
 <h3>1. Yerel oyun verileri</h3>
-<p>Misafir olarak çevrimdışı oynayabilirsiniz. Kariyer yedeğini seçerseniz Firebase Authentication anonim, Google veya Apple oyun hesabınızı tanır. Giriş sağlayıcınız e-posta adresinizi iletebilir. Cloud Firestore, bölüm yıldızlarını, donanımı ve kalıcı geliştirmeleri hesabınıza bağlı olarak Belçika’da (europe-west1) saklar. Başka bir cihazda yedeği açmak için Google veya Apple hesabınızı bağlayabilirsiniz. Ayarlar ve bakiyeler cihazda tutulur.</p>
+<p>Çevrimdışı oyun cihazınıza kaydedilir. Firebase oyun hesabınız anonim olabilir veya Google ya da Apple ile bağlanabilir. Sağlayıcınız e-posta adresinizi paylaşabilir. İsteğe bağlı kariyer yedeği bölüm yıldızlarını, donanımı ve kalıcı geliştirmeleri Belçika’daki Cloud Firestore’da (europe-west1) saklar. Ayarlarınız ve çevrimdışı kazançlarınız cihazda kalır.</p>
 
 <h3>2. Satın almalar</h3>
 <p>Satın alma işlemleri Apple App Store ve Google Play
@@ -86,16 +80,10 @@ banka bilgilerinizi veya mağaza hesabı parolanızı
 almayız. Oyun, işlemleri doğrulamak, satın alınan
 içeriği teslim etmek ve uygun kalıcı satın alımları
 geri yüklemek için işlem bilgilerini kullanır.</p>
-<p>Satın alınan kristallerin süresi dolmaz. Kariyer yedeğinin kapsamı dışındaki bakiye, makbuz ve ücretli ürünler cihazdaki mağaza kayıtlarında tutulur. Uygun kalıcı ürünleri aynı mağaza hesabıyla geri yükleyebilirsiniz. Daha önce tüketilmiş kristaller ve harcama geçmişi ilk cihazda kalır. Apple ve Google kendi satın alma kayıtlarını ve iadelerini yönetir.</p>
+<p>Yeni iOS satın alımlarında oyun Firebase kimlik belirtecini ve Apple’ın imzaladığı işlemi yayıncının Cloudflare Worker hizmetine gönderir. Hizmet imzayı, sertifikanın iptal durumunu ve işlemin Apple’daki güncel kaydını doğrular. Takma adlı bir hesap belirteci satın alımı oyun hesabına bağlar. AB’de bulunan iki ayrı Cloudflare D1 veritabanı test ve üretim işlem numaralarını, ürünleri, miktarları, iadeleri, çevrimiçi kristal bakiyesini, harcamaları ve hakları saklar. Aynı oyun hesabıyla giriş çevrimiçi cüzdanı geri getirir. Önceden tüketilmiş kristaller ilk cihazda kalır. Uygun eski kalıcı ürünler aynı mağaza hesabıyla geri yüklenebilir. Satın alınan kristallerin süresi dolmaz.</p>
 
 <h3>3. Reklamlar</h3>
-<p>Bazı sürümlerde Google AdMob reklamları bulunabilir.
-Reklamlar etkin olduğunda Google; cihaz tanımlayıcıları,
-IP adresinden türetilen yaklaşık konum, reklam
-etkileşimleri ve tanılama bilgilerini işleyebilir.
-Gerekli bölgelerde gizlilik tercihleri Google User
-Messaging Platform üzerinden yönetilir. Takip etkinse
-ve gerekliyse takip izni istenir.</p>
+<p>iOS sürümü Google User Messaging Platform (UMP) izin tercihlerinizi kontrol edince Google AdMob’dan reklam ister. Bu sürüm kişiselleştirilmemiş reklam ister ve yayıncının birinci taraf tanımlayıcılarını kapatır. Google reklam sunumu, sahteciliğin önlenmesi ve yasal yükümlülükleri için cihaz sinyallerini, IP’den türetilen yaklaşık konumu, reklam etkileşimlerini ve tanılama bilgilerini işleyebilir. Uygun bölgelerde tercihlerinizi Ayarlar’dan değiştirebilirsiniz. Reklamları Kaldır, banner ve geçiş reklamlarını kapsar. Ödüllü reklam isteğe bağlıdır.</p>
 <p>Reklamların kapalı olduğu sürümler reklam isteği
 göndermez. Kalıcı reklam kaldırma banner ve zorunlu
 geçiş reklamlarını kapsar. İsteğe bağlı ödüllü
@@ -112,7 +100,7 @@ bilgileri talebin çözümü ve geçerli yasal yükümlülükler
 için gerekli süre boyunca saklanır.</p>
 
 <h3>5. Verilerin silinmesi ve gizlilik tercihleri</h3>
-<p>Ayarlar → Hesap ve kayıt bölümünden oyun hesabınızı ve kariyer yedeğinizi silebilirsiniz. Eski oturumların silinen yedeği yeniden yazmasını engellemek için hesap kimliği ve silme zamanı saklanır. Bu işarette oyun veya ödeme verisi bulunmaz. <a href="../delete-account/#tr">Hesap silme sayfasından</a> da talep gönderebilirsiniz. Cihazı temizlemek ve oturumu kapatmak ayrı işlemlerdir.</p>
+<p>Hesap silme Firebase hesabını, kariyer yedeğini, çevrimiçi satın alma geçmişini, çevrimiçi kristal bakiyesini ve hesaba bağlı hakları yayıncının etkin sistemlerinden kaldırır. Firestore’da bir kapatma kaydı ve her mağaza veritabanında takma adlı bir işaret tutulur. Bunlar eski oturumların veya gecikmiş işlemlerin silinen veriyi yeniden oluşturmasını önler. Yerel veriyi temizleyene kadar cihazdaki ilerleme ve eski cihaz satın alımları korunur. Apple ve Google kendi satın alma geçmişlerini ve iadelerini yönetir. <a href="../delete-account/#tr">Hesap silme sayfasından</a></p>
 
 <h3>6. Web sitesi</h3>
 <p>Bu statik web sitesinde tarafımızca eklenen reklam
